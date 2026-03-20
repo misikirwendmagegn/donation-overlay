@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+    margin: 0;
+    background: transparent;
+    color: white;
+    font-family: Arial;
+    font-size: 60px;
+    font-weight: bold;
+}
+#box {
+    padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="box">
+    Total Raised: $<span id="total">0</span>
+</div>
+
+<script>
+const sheetURL = "PASTE_YOUR_CSV_LINK_HERE";
+
+async function updateTotal() {
+    const response = await fetch(sheetURL);
+    const data = await response.text();
+
+    const rows = data.split("\n");
+
+    // CHANGE THIS depending on where your total is
+    const total = rows[0].split(",")[3];
+
+    document.getElementById("total").innerText = total;
+}
+
+setInterval(updateTotal, 5000);
+updateTotal();
+</script>
+
+</body>
+</html>
